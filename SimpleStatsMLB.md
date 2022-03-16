@@ -1,45 +1,41 @@
-## Classes
-### `Player`
-### `Team`
-### `Franchise`
-### `League`
-### `Game`
-The `mlb.Game` object, once initiated, holds all information about a game at the moment it is called (see "timecode" for getting a snapshot of the game at a specific point in time). The following methods can be called to retrieve this information
+# Intro
+This is an UNOFFICIAL Python wrapper for the Official MLB StatsAPI (https://statsapi.mlb.com)
 
-#### `overview()`
+### Installing from PyPI
+In the command line, copy and paste the following:
+```python
+pip install simplestats-mlb
+```
 
-#### `situation()`
+### Quickstart
+I wrote this library with the intention of making baseball data retrieval as intuitive and robust as possible. The class and function names should speak for themselves but if you need a good starting point, read on.
+```python
+import mlb
 
-#### `matchup_info()`
+# Creating an instance of the Person class
+p = mlb.Person(547989)
 
-#### `event_log()`
-
-#### `matchup_info()`
-
-#### `matchup_eventt_log()`
-
-#### `away_batting_stats()`
-
-- Returns a Pandas Dataframe of game batting stats for the away team
-
-#### `away_pitching_stats()`
-
-#### `away_fielding_stats()`
-
-#### `home_batting_stats()`
-
-#### `home_pitching_stats()`
-
-#### `home_fielding_stats()`
-
----
-
-## Functions
+```
 
 
----
 
-## Data
-Many of the functions utilize data gathered from `statsapi.mlb.com` as well as numerous other sources/repositories. There are useful CSV files representing this data that can be viewed at anytime by calling the respective function
+Data
+----
+Many of the functions utilize data gathered from statsapi.mlb.com. Additionally, the Chadwick Database and Baseball-Reference.com website is used as a supplement to the API data. There are useful CSV files representing this data that can be accessed at anytime by calling one of the functions below.
 
-`mlb.bios()`
+* `people()`
+  * Get a dataframe of people and their different data IDs
+* `bios()`
+  * Get a dataframe of quick facts of people
+* `teams()`
+  * Get a dataframe of teams/franchises' information for each season
+* `leagues()`
+  * Get a dataframe of leagues' information for each season
+* `venues()`
+  * Get a dataframe of information for every ballpark
+* `seasons()`
+  * Get a dataframe of information detailing different start & end dates for each season
+
+Alternatively, this data can be retrieved by the user by using the API functions
+
+** NOT CONFIGURED YET **
