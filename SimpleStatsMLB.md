@@ -19,7 +19,18 @@ NOTE: Use `mlb.people()` to for looking up people's official IDs
 
 Now that we have our Person instance, we can start accessing the data!
 
-## Person Stats
+# Classes
+There are 4 primary classes in this library that have been configured to make data retrieval as painless as possible (at least, in my personal opinion)
+* Person
+  * Get data for a player (person)
+* Franchise
+  * Get data for team's parent franchise
+* Team
+  * Get team data for a specific season
+* Game
+  * Get live game data
+## Person
+### Person Stats
 ```python
 # Creating an instance of the Person class (Jose Abreu)
 >>> abreu = mlb.Person(547989)
@@ -59,7 +70,8 @@ Obviously, we all have different coding styles. For this reason, I made the data
 >>> abreu.stats('hitting','yby')
 ```
 All three methods get you the same result.
-## Person Names & Birth information
+
+### Person Names & Birth information
 The Person class holds more than just stats data. It retrieves any piece of information that might be available on the Stats API. With the `name` class attribute, you can access the different names a person might go by (even their nickname!)
 ```python
 >>> abreu.name.full
@@ -79,7 +91,7 @@ You can also access birth (or death if applicable) information such as date
 >>> abreu.birth.country
 'Cuba'
 ```
-Date property can also be displayed in a number of pre-defined ways for convenience. It can also be retrieved as a `datetime.date` object
+Date property can also be returned as a number of pre-defined types for convenience; including `datetime.date`
 
 ```python
 >>> abreu.birth.date.full
@@ -92,9 +104,8 @@ datetime.date(1987, 1, 29)
 datetime.date(1987, 1, 29)
 ```
 
-
 # Data
-Many of the functions utilize data gathered from statsapi.mlb.com. Additionally, the Chadwick Database and Baseball-Reference.com website is used as a supplement to the API data. There are useful CSV files representing this data that can be accessed at anytime by calling one of the functions below.
+Many of the functions utilize data gathered from Stats API. Additionally, the Chadwick Database and Baseball-Reference.com websites are used as supplements to the library data. There are useful CSV files representing this data that can be accessed at anytime by calling one of the functions below.
 
 * `people()`
   * Get a dataframe of people and their different data IDs
