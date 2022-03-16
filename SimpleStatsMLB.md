@@ -23,7 +23,7 @@ Now that we have our Person instance, we can start accessing the data!
 # Creating an instance of the Person class (Jose Abreu)
 >>> abreu = mlb.Person(547989)
 
-# Get year-by-year hitting stats
+# Get year-by-year hitting stats for Jose Abreu
 >>> abreu.stats.hitting.yby.regular
 
   season game_type  tm_mlbam            tm_name  lg_mlbam          lg_name    G   AB  ...  GIDP     P   TB  LOB  CI  AB/HR  sB  sF
@@ -38,15 +38,26 @@ Now that we have our Person instance, we can start accessing the data!
 1   2015         R       145  Chicago White Sox       103  American League  154  613  ...    16  2526  308  218   0  20.43   0   1
 0   2014         R       145  Chicago White Sox       103  American League  145  556  ...    14  2351  323  203   0  15.44   0   4
 
-
 ```
-Obviously, we all have different coding styles. For this reason, I made the data wrappers for the Person class subscriptable like python dictionary; Similar to how pandas allows users to access column data through dot notation and "key-value" behavior. In addition to this, if you prefer seeing the available parameters/attributes in your IDE, then you can use the `stats` attribute as a funciton. All three methods get you the same result.
-
+Obviously, we all have different coding styles. For this reason, I made the data wrappers for the Person class subscriptable like a python dictionary - similar to how Pandas library allows users to access column data through dot notation and "key-value" behavior. In addition to this, if you prefer seeing the available parameters/attributes in your IDE, then you can use the `stats` attribute as a funciton.
 ```python
+# METHOD 1
+# Dot notation
+abreu.stats.hitting.yby.regular
 
+# METHOD 2
+# Key-value pair
+abreu.stats["hitting"]["yby"]["regular"]
+
+# METHOD 2.5
+# Combination of Dot-notation & key-value pair methods
+abreu.stats.hitting["yby"]["regular"]
+
+# METHOD 3
+# Function call
+abreu.stats('hitting','yby')
 ```
-
-
+All three methods get you the same result.
 
 Data
 ----
