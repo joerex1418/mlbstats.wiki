@@ -10,10 +10,28 @@ pip install simplestats-mlb
 ### Quickstart
 I wrote this library with the intention of making baseball data retrieval as intuitive and robust as possible. The class and function names should speak for themselves but if you need a good starting point, read on.
 ```python
-import mlb
+>>> import mlb
 
-# Creating an instance of the Person class
-p = mlb.Person(547989)
+# Creating an instance of the Person class (Jose Abreu)
+>>> abreu = mlb.Person(547989)
+```
+NOTE: Use `mlb.people()` to for looking up people's official IDs
+
+Now that we have our Person instance, we can start accessing the data!
+
+```python
+# Creating an instance of the Person class (Jose Abreu)
+>>> abreu = mlb.Person(547989)
+
+# Get year-by-year hitting stats
+>>> abreu.stats.hitting.yby.regular
+
+
+
+```
+Obviously, we all have different coding styles. For this reason, I made the data wrappers for the Person class subscriptable like python dictionary; Similar to how pandas allows users to access column data through dot notation and "key-value" behavior. In addition to this, if you prefer seeing the available parameters/attributes in your IDE, then you can use the `stats` attribute as a funciton. All three methods get you the same result.
+
+```python
 
 ```
 
