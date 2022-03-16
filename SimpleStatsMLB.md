@@ -1,5 +1,5 @@
 # Intro
-This is an UNOFFICIAL Python wrapper for the Official MLB StatsAPI (https://statsapi.mlb.com)
+This is an UNOFFICIAL Python wrapper for the Official MLB StatsAPI (https://statsapi.mlb.com). I wrote this library with the intention of making baseball data retrieval as intuitive and robust as possible. 
 
 ### Installing from PyPI
 In the command line, copy and paste the following:
@@ -7,8 +7,8 @@ In the command line, copy and paste the following:
 pip install simplestats-mlb
 ```
 
-### Quickstart
-I wrote this library with the intention of making baseball data retrieval as intuitive and robust as possible. The class and function names should speak for themselves but if you need a good starting point, read on.
+# Quickstart
+The class and function names should speak for themselves but if you need a good starting point, read on.
 ```python
 >>> import mlb
 
