@@ -30,7 +30,7 @@ There are 4 primary classes in this library that have been configured to make da
 * `Game`
   * Get live game data
 ## Person
-### Person Stats
+### Stats
 ```python
 # Creating an instance of the Person class (Jose Abreu)
 >>> abreu = mlb.Person(547989)
@@ -71,7 +71,7 @@ Obviously, we all have different coding styles. For this reason, I made the data
 ```
 All three methods get you the same result.
 
-### Person Names & Birth information
+### Names & Birth attributes
 The Person class holds more than just stats data. It retrieves any piece of information that might be available on the Stats API. With the `name` class attribute, you can access the different names a person might go by (even their nickname!)
 ```python
 >>> abreu.name.full
