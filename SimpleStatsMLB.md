@@ -1,7 +1,7 @@
 # Intro
 This is an UNOFFICIAL Python wrapper for the Official MLB StatsAPI (https://statsapi.mlb.com). I wrote this library with the intention of making baseball data retrieval as intuitive and robust as possible. 
 
-### Installing from PyPI
+## Installing from PyPI
 In the command line, copy and paste the following:
 ```python
 pip install simplestats-mlb
@@ -19,6 +19,7 @@ NOTE: Use `mlb.people()` to for looking up people's official IDs
 
 Now that we have our Person instance, we can start accessing the data!
 
+## Person Stats
 ```python
 # Creating an instance of the Person class (Jose Abreu)
 >>> abreu = mlb.Person(547989)
@@ -58,9 +59,30 @@ abreu.stats.hitting["yby"]["regular"]
 abreu.stats('hitting','yby')
 ```
 All three methods get you the same result.
+## Person Names & Birth information
+The Person class holds more than just stats data. It retrieves any piece of information that might be available on the Stats API. With the `name` class attribute, you can access the different names a person might go by (even their nickname!)
+```python
+>>> print(p.name.full)
+Jose Abreu
+>>> print(p.name.middle)
+Dariel
+>>> print(p.name.pronunciation)
+uh-BRAY-you
 
-Data
-----
+```
+You can also access birth (or death if applicable) information such as date 
+```python
+>>> print(p.birth.date)
+1987-01-29
+>>> print(p.birth.city)
+Cienfuegos
+>>> print(p.birth.country)
+Cuba
+>>>
+```
+
+
+# Data
 Many of the functions utilize data gathered from statsapi.mlb.com. Additionally, the Chadwick Database and Baseball-Reference.com website is used as a supplement to the API data. There are useful CSV files representing this data that can be accessed at anytime by calling one of the functions below.
 
 * `people()`
