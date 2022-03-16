@@ -62,23 +62,34 @@ All three methods get you the same result.
 ## Person Names & Birth information
 The Person class holds more than just stats data. It retrieves any piece of information that might be available on the Stats API. With the `name` class attribute, you can access the different names a person might go by (even their nickname!)
 ```python
->>> p.name.full
+>>> abreu.name.full
 'Jose Abreu'
->>> p.name.middle
+>>> abreu.name.middle
 'Dariel'
->>> p.name.pronunciation
+>>> abreu.name.pronunciation
 'uh-BRAY-you'
-
 ```
+
 You can also access birth (or death if applicable) information such as date 
 ```python
->>> p.birth.date
+>>> abreu.birth.date
 '1987-01-29'
->>> p.birth.city
+>>> abreu.birth.city
 'Cienfuegos'
->>> p.birth.country
+>>> abreu.birth.country
 'Cuba'
->>>
+```
+Date property can also be displayed in a number of pre-defined ways for convenience. It can also be retrieved as a `datetime.date` object
+
+```python
+>>> abreu.birth.date.full
+'January 29, 1987'
+>>> abreu.birth.date.short
+'Jan 29, 1987'
+>>> abreu.birth.date.obj
+datetime.date(1987, 1, 29)
+>>> abreu.birth.date()
+datetime.date(1987, 1, 29)
 ```
 
 
