@@ -44,40 +44,40 @@ Obviously, we all have different coding styles. For this reason, I made the data
 ```python
 # METHOD 1
 # Dot notation
-abreu.stats.hitting.yby.regular
+>>> abreu.stats.hitting.yby.regular
 
 # METHOD 2
 # Key-value pair
-abreu.stats["hitting"]["yby"]["regular"]
+>>> abreu.stats["hitting"]["yby"]["regular"]
 
 # METHOD 2.5
 # Combination of Dot-notation & key-value pair methods
-abreu.stats.hitting["yby"]["regular"]
+>>> abreu.stats.hitting["yby"]["regular"]
 
 # METHOD 3
 # Function call
-abreu.stats('hitting','yby')
+>>> abreu.stats('hitting','yby')
 ```
 All three methods get you the same result.
 ## Person Names & Birth information
 The Person class holds more than just stats data. It retrieves any piece of information that might be available on the Stats API. With the `name` class attribute, you can access the different names a person might go by (even their nickname!)
 ```python
->>> print(p.name.full)
-Jose Abreu
->>> print(p.name.middle)
-Dariel
->>> print(p.name.pronunciation)
-uh-BRAY-you
+>>> p.name.full
+'Jose Abreu'
+>>> p.name.middle
+'Dariel'
+>>> p.name.pronunciation
+'uh-BRAY-you'
 
 ```
 You can also access birth (or death if applicable) information such as date 
 ```python
->>> print(p.birth.date)
-1987-01-29
->>> print(p.birth.city)
-Cienfuegos
->>> print(p.birth.country)
-Cuba
+>>> p.birth.date
+'1987-01-29'
+>>> p.birth.city
+'Cienfuegos'
+>>> p.birth.country
+'Cuba'
 >>>
 ```
 
